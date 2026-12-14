@@ -6,9 +6,15 @@ services:
  radius:
   build: ./radius
   container_name: radius
+  command: ["/bin/bash", "/entrypoint.sh"]
+  restart: unless-stopped
+  depends_on:
+   - ca
   environment:
    STEPPATH: /pki/step
   volumes:
+   - ./radius/entrypoint.sh:/entrypoint.sh:ro
+   - ./radius/clients.conf:/etc/freeradius/3.0/clients.conf:ro
    - ./radius/clients.conf:/etc/freeradius/3.0/clients.conf:ro
    - ./radius/authorize:/etc/freeradius/3.0/mods-config/files/authorize:ro
    - ./captures:/captures

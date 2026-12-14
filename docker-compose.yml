@@ -38,6 +38,7 @@ services:
   volumes:
    - ca-data:/home/step
    - ./ca/password.txt:/run/secrets/ca_password:ro
+   - ./ca/devices.tpl:/home/step/templates/x509/devices.tpl:ro
   networks:
    labnet: 
     ipv4_address: 10.10.0.3

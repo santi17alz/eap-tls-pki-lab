@@ -5,7 +5,7 @@ FROM ubuntu:24.04
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      freeradius freeradius-utils freeradius-ldap ssl-cert tcpdump openssl ca-certificates \
+      freeradius freeradius-utils freeradius-ldap ssl-cert tcpdump openssl ca-certificates curl  \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=smallstep/step-ca:0.30.2 /usr/local/bin/step /usr/local/bin/step

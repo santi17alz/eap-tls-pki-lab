@@ -24,6 +24,12 @@ eap {
 		# stops a deive with a valid cert from claiming to be another device
 		check_cert_cn = %{User-name}
 
+		# Revocation: the CRL folder is filled by entrypoint.sh (refreshed every 5 min).
+		# With check_crl, a missing or expired CRL means EVERY login is rejected.
+		ca_path = /pki/crl
+		check_crl = yes
+		ca_path_reload_interval = 300
+
 		# Kept at 1.2 for now so the Wireshark comparison with Phase 1 is fair
 		tls_min_version = "1.2"
 		tls_max_version = "1.2"

@@ -1,0 +1,620 @@
+Reading configuration file 'tls-laptop2.conf'
+Line: 2 - start of a new network block
+key_mgmt: 0x8
+eap methods - hexdump(len=16): 00 00 00 00 0d 00 00 00 00 00 00 00 00 00 00 00
+identity - hexdump_ascii(len=19):
+     6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e   laptop2.ibertex.
+     6c 61 62                                          lab             
+ca_cert - hexdump_ascii(len=11):
+     2f 70 6b 69 2f 63 61 2e 63 72 74                  /pki/ca.crt     
+domain_match - hexdump_ascii(len=18):
+     72 61 64 69 75 73 2e 69 62 65 72 74 65 78 2e 6c   radius.ibertex.l
+     61 62                                             ab              
+client_cert - hexdump_ascii(len=16):
+     2f 70 6b 69 2f 6c 61 70 74 6f 70 32 2e 63 72 74   /pki/laptop2.crt
+private_key - hexdump_ascii(len=16):
+     2f 70 6b 69 2f 6c 61 70 74 6f 70 32 2e 6b 65 79   /pki/laptop2.key
+eapol_flags=0 (0x0)
+Priority group 0
+   id=0 ssid=''
+Authentication server 10.10.0.2:1812
+RADIUS local address: 10.10.0.10:37254
+ENGINE: Loading builtin engines
+ENGINE: Loading builtin engines
+EAPOL: SUPP_PAE entering state DISCONNECTED
+EAPOL: KEY_RX entering state NO_KEY_RECEIVE
+EAPOL: SUPP_BE entering state INITIALIZE
+EAP: EAP entering state DISABLED
+EAPOL: External notification - portValid=0
+EAPOL: External notification - portEnabled=1
+EAPOL: SUPP_PAE entering state CONNECTING
+EAPOL: SUPP_BE entering state IDLE
+EAP: EAP entering state INITIALIZE
+EAP: EAP entering state IDLE
+Sending fake EAP-Request-Identity
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_PAE entering state RESTART
+EAP: EAP entering state INITIALIZE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_PAE entering state AUTHENTICATING
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=102 method=1 vendor=0 vendorMethod=0
+EAP: EAP entering state IDENTITY
+CTRL-EVENT-EAP-STARTED EAP authentication started
+EAP: Status notification: started (param=)
+EAP: EAP-Request Identity data - hexdump_ascii(len=0):
+EAP: using real identity - hexdump_ascii(len=19):
+     6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e   laptop2.ibertex.
+     6c 61 62                                          lab             
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=24)
+TX EAP -> RADIUS - hexdump(len=24): 02 66 00 18 01 6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e 6c 61 62
+Encapsulating EAP message into a RADIUS packet
+Learned identity from EAP-Response-Identity - hexdump(len=19): 6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e 6c 61 62
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=0 length=152
+   Attribute 1 (User-Name) length=21
+      Value: 'laptop2.ibertex.lab'
+   Attribute 4 (NAS-IP-Address) length=6
+      Value: 127.0.0.1
+   Attribute 31 (Calling-Station-Id) length=19
+      Value: '02-00-00-00-00-01'
+   Attribute 12 (Framed-MTU) length=6
+      Value: 1400
+   Attribute 61 (NAS-Port-Type) length=6
+      Value: 19
+   Attribute 6 (Service-Type) length=6
+      Value: 2
+   Attribute 77 (Connect-Info) length=24
+      Value: 'CONNECT 11Mbps 802.11b'
+   Attribute 79 (EAP-Message) length=26
+      Value: 02660018016c6170746f70322e696265727465782e6c6162
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 78a13c14dc5f634e6738fe7f17160848
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 68 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=0 length=68
+   Attribute 80 (Message-Authenticator) length=18
+      Value: ca252ca0b3ae24d62356b93df13f7569
+   Attribute 79 (EAP-Message) length=12
+      Value: 0167000a0da000000000
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa3fa32213ac93d3d3cbb387e
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=103 len=10) from RADIUS server: EAP-Request-TLS (13)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=103 method=13 vendor=0 vendorMethod=0
+EAP: EAP entering state GET_METHOD
+CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=13
+EAP: Status notification: accept proposed method (param=TLS)
+EAP: Initialize selected EAP method: vendor 0 method 13 (TLS)
+TLS: using phase1 config options
+TLS: Trusted root certificate(s) loaded
+OpenSSL: SSL_use_certificate_chain_file --> OK
+OpenSSL: tls_use_private_key_file (PEM) --> loaded
+SSL: Private key loaded successfully
+CTRL-EVENT-EAP-METHOD EAP vendor 0 method 13 (TLS) selected
+EAP: EAP entering state METHOD
+SSL: Received packet(len=10) - Flags 0xa0
+SSL: TLS Message Length: 0
+EAP-TLS: Start
+SSL: (where=0x10 ret=0x1)
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:before SSL initialization
+OpenSSL: TX ver=0x301 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 01 00 b3
+OpenSSL: TX ver=0x303 content_type=22 (handshake/client hello)
+OpenSSL: Message - hexdump(len=179): 01 00 00 af 03 03 7f fb 88 f6 20 2f fb 89 ca 94 4a 90 d8 85 4e c9 75 2b d1 eb 1b d0 46 ec dc 7b a1 18 06 3c 90 22 00 00 38 c0 2c c0 30 00 9f cc a9 cc a8 cc aa c0 2b c0 2f 00 9e c0 24 c0 28 00 6b c0 23 c0 27 00 67 c0 0a c0 14 00 39 c0 09 c0 13 00 33 00 9d 00 9c 00 3d 00 3c 00 35 00 2f 00 ff 01 00 00 4e 00 0b 00 04 03 00 01 02 00 0a 00 0c 00 0a 00 1d 00 17 00 1e 00 19 00 18 00 16 00 00 00 17 00 00 00 0d 00 2a 00 28 04 03 05 03 06 03 08 07 08 08 08 09 08 0a 08 0b 08 04 08 05 08 06 04 01 05 01 06 01 03 03 03 01 03 02 04 02 05 02 06 02
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client hello
+SSL: (where=0x1002 ret=0xffffffff)
+SSL: SSL_connect:error in SSLv3/TLS write client hello
+SSL: SSL_connect - want more data
+SSL: 184 bytes pending from ssl_out
+SSL: Using TLS version TLSv1.2
+SSL: 184 bytes left to be sent out (of total 184 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0xaaaae33f6b70
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=190)
+TX EAP -> RADIUS - hexdump(len=190): 02 67 00 be 0d 00 16 03 01 00 b3 01 00 00 af 03 03 7f fb 88 f6 20 2f fb 89 ca 94 4a 90 d8 85 4e c9 75 2b d1 eb 1b d0 46 ec dc 7b a1 18 06 3c 90 22 00 00 38 c0 2c c0 30 00 9f cc a9 cc a8 cc aa c0 2b c0 2f 00 9e c0 24 c0 28 00 6b c0 23 c0 27 00 67 c0 0a c0 14 00 39 c0 09 c0 13 00 33 00 9d 00 9c 00 3d 00 3c 00 35 00 2f 00 ff 01 00 00 4e 00 0b 00 04 03 00 01 02 00 0a 00 0c 00 0a 00 1d 00 17 00 1e 00 19 00 18 00 16 00 00 00 17 00 00 00 0d 00 2a 00 28 04 03 05 03 06 03 08 07 08 08 08 09 08 0a 08 0b 08 04 08 05 08 06 04 01 05 01 06 01 03 03 03 01 03 02 04 02 05 02 06 02
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=1 length=336
+   Attribute 1 (User-Name) length=21
+      Value: 'laptop2.ibertex.lab'
+   Attribute 4 (NAS-IP-Address) length=6
+      Value: 127.0.0.1
+   Attribute 31 (Calling-Station-Id) length=19
+      Value: '02-00-00-00-00-01'
+   Attribute 12 (Framed-MTU) length=6
+      Value: 1400
+   Attribute 61 (NAS-Port-Type) length=6
+      Value: 19
+   Attribute 6 (Service-Type) length=6
+      Value: 2
+   Attribute 77 (Connect-Info) length=24
+      Value: 'CONNECT 11Mbps 802.11b'
+   Attribute 79 (EAP-Message) length=192
+      Value: 026700be0d0016030100b3010000af03037ffb88f6202ffb89ca944a90d8854ec9752bd1eb1bd046ecdc7ba118063c9022000038c02cc030009fcca9cca8ccaac02bc02f009ec024c028006bc023c0270067c00ac0140039c009c0130033009d009c003d003c0035002f00ff0100004e000b000403000102000a000c000a001d0017001e001900180016000000170000000d002a0028040305030603080708080809080a080b080408050806040105010601030303010302040205020602
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa3fa32213ac93d3d3cbb387e
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 4c294776da40fea2b785a60e5de6ac51
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 1074 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=1 length=1074
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 385b875d82048e4e6013709c5553c63e
+   Attribute 79 (EAP-Message) length=255
+      Value: 016803f20dc000000592160303003d020000390303e5c6315835de0d3fd0d687465b9a4a2d63aa9fea4798f45cdc60c0e4a32ea0f200c02c000011ff01000100000b0004030001020017000016030304310b00042d00042a00023f3082023b308201e0a003020102021029432c461956932811f8411af4e9bc9d300a06082a8648ce3d040302304231173015060355040a130e49626572746578204c6162204341312730250603550403131e49626572746578204c616220434120496e7465726d656469617465204341301e170d3236313231343130303635385a170d3236313231353130303735385a301d311b301906035504031312726164697573
+   Attribute 79 (EAP-Message) length=255
+      Value: 2e696265727465782e6c61623059301306072a8648ce3d020106082a8648ce3d030107034200049e494050673fbae89dd2821a92861c5a97000101ce405b820bf580de0261cf70f015a0d46f8bfd164b159ca3ac5da30ee0215a850f8eeb4263d804e7a2c68834a381dc3081d9301f0603551d2304183016801455e50d486b966b8f89faf95c927d04db643e1b73300e0603551d0f0101ff040403020780301d0603551d250416301406082b0601050507030106082b06010505070302301d0603551d0e04160414995dfcd6331055ff14dff1f04e40d34bf1126d55301d0603551d110416301482127261646975732e696265727465782e6c61623049
+   Attribute 79 (EAP-Message) length=255
+      Value: 060c2b0601040182a464c628400104393037020101040561646d696e042b2d6c3575307379374962795379476b61464e77506f56716a6e733552697648355431485868505944704751300a06082a8648ce3d0403020349003046022100b9a7afaca3347e22c3d8f2cbb792be197c66dd7046aac91ab2273d6b0ba4b3c1022100c772ca289140a24e71d33644f764fb25e73a79149059aa7c252e72d3c6367fd00001e5308201e130820187a003020102021100fa34dc114389f77201ca462dc1b0bc31300a06082a8648ce3d040302303a31173015060355040a130e49626572746578204c6162204341311f301d060355040313164962657274657820
+   Attribute 79 (EAP-Message) length=253
+      Value: 4c616220434120526f6f74204341301e170d3236313230323230303630345a170d3336313132393230303630345a304231173015060355040a130e49626572746578204c6162204341312730250603550403131e49626572746578204c616220434120496e7465726d6564696174652043413059301306072a8648ce3d020106082a8648ce3d03010703420004a95295d0db44ed589d5331ab9374d6c588fb866dff57e9547da208c079722d69b43b878ccf12c93a8ccfa1bd9be7865a3c83d959805ec4cbf600d1b7e1b72b8da3663064300e0603551d0f0101ff04040302010630120603551d130101ff040830060101ff020100301d0603551d
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa2f532213ac93d3d3cbb387e
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=104 len=1010) from RADIUS server: EAP-Request-TLS (13)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=104 method=13 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=1010) - Flags 0xc0
+SSL: TLS Message Length: 1426
+SSL: Need 426 bytes more input data
+SSL: Building ACK (type=13 id=104 ver=0)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0xaaaae33f2c60
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=6)
+TX EAP -> RADIUS - hexdump(len=6): 02 68 00 06 0d 00
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=2 length=152
+   Attribute 1 (User-Name) length=21
+      Value: 'laptop2.ibertex.lab'
+   Attribute 4 (NAS-IP-Address) length=6
+      Value: 127.0.0.1
+   Attribute 31 (Calling-Station-Id) length=19
+      Value: '02-00-00-00-00-01'
+   Attribute 12 (Framed-MTU) length=6
+      Value: 1400
+   Attribute 61 (NAS-Port-Type) length=6
+      Value: 19
+   Attribute 6 (Service-Type) length=6
+      Value: 2
+   Attribute 77 (Connect-Info) length=24
+      Value: 'CONNECT 11Mbps 802.11b'
+   Attribute 79 (EAP-Message) length=8
+      Value: 026800060d00
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa2f532213ac93d3d3cbb387e
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 3ae64cfb41b0c784cdab127b24fa861e
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 496 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=2 length=496
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 4133ce57448e5b23ef70818d6589ad1d
+   Attribute 79 (EAP-Message) length=255
+      Value: 016901b40d80000005920e0416041455e50d486b966b8f89faf95c927d04db643e1b73301f0603551d230418301680149cf42bf049e513bfe3912d075b5c36d4e914daca300a06082a8648ce3d040302034800304502210096cd624ee6a6f8046519720842e416340ff451d0e5f73aee81919ec01ab1768c02205f0de9140ffde277f43e21f82571eb4f22bcc7b4a2c11929bf39c275fa00018516030300950c0000910300174104b5a23a1033c3751286ed7c1e0f9022746615125f2021875817308e6de1b6f6e66ed4d4f03d690223df653b9722675b60bf55c300d1184822191343a28399b644040300483046022100ee4ca9ae3a2fa640cbd0c25f
+   Attribute 79 (EAP-Message) length=185
+      Value: 84db683826c87b36b63cdd2d519ba966cd482215022100d4af7153e9c868728734816d3fa17939408a1c556bd88e18955787b864b04aa416030300720d00006e030102400028040305030603080708080809080a080b080408050806040105010601030303010302040205020602003e003c303a31173015060355040a130e49626572746578204c6162204341311f301d0603550403131649626572746578204c616220434120526f6f7420434116030300040e000000
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa1f432213ac93d3d3cbb387e
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=105 len=436) from RADIUS server: EAP-Request-TLS (13)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=105 method=13 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=436) - Flags 0x80
+SSL: TLS Message Length: 1426
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 3d
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client hello
+OpenSSL: RX ver=0x303 content_type=22 (handshake/server hello)
+OpenSSL: Message - hexdump(len=61): 02 00 00 39 03 03 e5 c6 31 58 35 de 0d 3f d0 d6 87 46 5b 9a 4a 2d 63 aa 9f ea 47 98 f4 5c dc 60 c0 e4 a3 2e a0 f2 00 c0 2c 00 00 11 ff 01 00 01 00 00 0b 00 04 03 00 01 02 00 17 00 00
+OpenSSL: Server selected cipher suite 0xc02c
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 04 31
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server hello
+OpenSSL: RX ver=0x303 content_type=22 (handshake/certificate)
+OpenSSL: Message - hexdump(len=1073): 0b 00 04 2d 00 04 2a 00 02 3f 30 82 02 3b 30 82 01 e0 a0 03 02 01 02 02 10 29 43 2c 46 19 56 93 28 11 f8 41 1a f4 e9 bc 9d 30 0a 06 08 2a 86 48 ce 3d 04 03 02 30 42 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 27 30 25 06 03 55 04 03 13 1e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 49 6e 74 65 72 6d 65 64 69 61 74 65 20 43 41 30 1e 17 0d 32 36 31 32 31 34 31 30 30 36 35 38 5a 17 0d 32 36 31 32 31 35 31 30 30 37 35 38 5a 30 1d 31 1b 30 19 06 03 55 04 03 13 12 72 61 64 69 75 73 2e 69 62 65 72 74 65 78 2e 6c 61 62 30 59 30 13 06 07 2a 86 48 ce 3d 02 01 06 08 2a 86 48 ce 3d 03 01 07 03 42 00 04 9e 49 40 50 67 3f ba e8 9d d2 82 1a 92 86 1c 5a 97 00 01 01 ce 40 5b 82 0b f5 80 de 02 61 cf 70 f0 15 a0 d4 6f 8b fd 16 4b 15 9c a3 ac 5d a3 0e e0 21 5a 85 0f 8e eb 42 63 d8 04 e7 a2 c6 88 34 a3 81 dc 30 81 d9 30 1f 06 03 55 1d 23 04 18 30 16 80 14 55 e5 0d 48 6b 96 6b 8f 89 fa f9 5c 92 7d 04 db 64 3e 1b 73 30 0e 06 03 55 1d 0f 01 01 ff 04 04 03 02 07 80 30 1d 06 03 55 1d 25 04 16 30 14 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06 01 05 05 07 03 02 30 1d 06 03 55 1d 0e 04 16 04 14 99 5d fc d6 33 10 55 ff 14 df f1 f0 4e 40 d3 4b f1 12 6d 55 30 1d 06 03 55 1d 11 04 16 30 14 82 12 72 61 64 69 75 73 2e 69 62 65 72 74 65 78 2e 6c 61 62 30 49 06 0c 2b 06 01 04 01 82 a4 64 c6 28 40 01 04 39 30 37 02 01 01 04 05 61 64 6d 69 6e 04 2b 2d 6c 35 75 30 73 79 37 49 62 79 53 79 47 6b 61 46 4e 77 50 6f 56 71 6a 6e 73 35 52 69 76 48 35 54 31 48 58 68 50 59 44 70 47 51 30 0a 06 08 2a 86 48 ce 3d 04 03 02 03 49 00 30 46 02 21 00 b9 a7 af ac a3 34 7e 22 c3 d8 f2 cb b7 92 be 19 7c 66 dd 70 46 aa c9 1a b2 27 3d 6b 0b a4 b3 c1 02 21 00 c7 72 ca 28 91 40 a2 4e 71 d3 36 44 f7 64 fb 25 e7 3a 79 14 90 59 aa 7c 25 2e 72 d3 c6 36 7f d0 00 01 e5 30 82 01 e1 30 82 01 87 a0 03 02 01 02 02 11 00 fa 34 dc 11 43 89 f7 72 01 ca 46 2d c1 b0 bc 31 30 0a 06 08 2a 86 48 ce 3d 04 03 02 30 3a 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 1f 30 1d 06 03 55 04 03 13 16 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 52 6f 6f 74 20 43 41 30 1e 17 0d 32 36 31 32 30 32 32 30 30 36 30 34 5a 17 0d 33 36 31 31 32 39 32 30 30 36 30 34 5a 30 42 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 27 30 25 06 03 55 04 03 13 1e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 49 6e 74 65 72 6d 65 64 69 61 74 65 20 43 41 30 59 30 13 06 07 2a 86 48 ce 3d 02 01 06 08 2a 86 48 ce 3d 03 01 07 03 42 00 04 a9 52 95 d0 db 44 ed 58 9d 53 31 ab 93 74 d6 c5 88 fb 86 6d ff 57 e9 54 7d a2 08 c0 79 72 2d 69 b4 3b 87 8c cf 12 c9 3a 8c cf a1 bd 9b e7 86 5a 3c 83 d9 59 80 5e c4 cb f6 00 d1 b7 e1 b7 2b 8d a3 66 30 64 30 0e 06 03 55 1d 0f 01 01 ff 04 04 03 02 01 06 30 12 06 03 55 1d 13 01 01 ff 04 08 30 06 01 01 ff 02 01 00 30 1d 06 03 55 1d 0e 04 16 04 14 55 e5 0d 48 6b 96 6b 8f 89 fa f9 5c 92 7d 04 db 64 3e 1b 73 30 1f 06 03 55 1d 23 04 18 30 16 80 14 9c f4 2b f0 49 e5 13 bf e3 91 2d 07 5b 5c 36 d4 e9 14 da ca 30 0a 06 08 2a 86 48 ce 3d 04 03 02 03 48 00 30 45 02 21 00 96 cd 62 4e e6 a6 f8 04 65 19 72 08 42 e4 16 34 0f f4 51 d0 e5 f7 3a ee 81 91 9e c0 1a b1 76 8c 02 20 5f 0d e9 14 0f fd e2 77 f4 3e 21 f8 25 71 eb 4f 22 bc c7 b4 a2 c1 19 29 bf 39 c2 75 fa 00 01 85
+OpenSSL: Peer certificate - depth 2
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            1c:cc:ca:90:26:f3:a0:26:d6:c9:69:cd:fe:c5:65:50
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=Ibertex Lab CA, CN=Ibertex Lab CA Root CA
+        Validity
+            Not Before: Dec  2 20:06:03 2026 GMT
+            Not After : Nov 29 20:06:03 2036 GMT
+        Subject: O=Ibertex Lab CA, CN=Ibertex Lab CA Root CA
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:f2:cf:36:dc:a1:81:db:c3:6f:78:7f:3e:ae:8e:
+                    d4:47:de:28:b4:ea:2e:88:b0:f1:4f:b0:48:c1:ef:
+                    dc:19:4a:04:79:ac:06:9d:3e:bb:35:0a:39:dd:54:
+                    42:3a:72:b3:6f:34:68:6d:74:0e:f3:3f:dc:ef:96:
+                    94:73:aa:12:95
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:1
+            X509v3 Subject Key Identifier: 
+                9C:F4:2B:F0:49:E5:13:BF:E3:91:2D:07:5B:5C:36:D4:E9:14:DA:CA
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:01:65:c9:18:d3:94:03:52:2f:b1:df:1b:60:65:
+        cf:40:16:5e:fd:fb:af:ed:b5:5d:a3:3c:4e:5e:e2:d6:4e:c9:
+        02:21:00:85:dd:c3:24:a1:1e:6b:f2:d4:61:27:d2:15:97:8a:
+        38:90:4a:65:2e:b8:ab:90:ee:f9:8d:ae:15:b0:49:68:5f
+
+CTRL-EVENT-EAP-PEER-CERT depth=2 subject='/O=Ibertex Lab CA/CN=Ibertex Lab CA Root CA' hash=b6c5b55f6355d0a522644542cba4f9a768c665f34ae70798bcd058c8704473b2
+TLS: tls_verify_cb - preverify_ok=1 err=0 (ok) ca_cert_verify=1 depth=2 buf='/O=Ibertex Lab CA/CN=Ibertex Lab CA Root CA'
+OpenSSL: Peer certificate - depth 1
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            fa:34:dc:11:43:89:f7:72:01:ca:46:2d:c1:b0:bc:31
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=Ibertex Lab CA, CN=Ibertex Lab CA Root CA
+        Validity
+            Not Before: Dec  2 20:06:04 2026 GMT
+            Not After : Nov 29 20:06:04 2036 GMT
+        Subject: O=Ibertex Lab CA, CN=Ibertex Lab CA Intermediate CA
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:a9:52:95:d0:db:44:ed:58:9d:53:31:ab:93:74:
+                    d6:c5:88:fb:86:6d:ff:57:e9:54:7d:a2:08:c0:79:
+                    72:2d:69:b4:3b:87:8c:cf:12:c9:3a:8c:cf:a1:bd:
+                    9b:e7:86:5a:3c:83:d9:59:80:5e:c4:cb:f6:00:d1:
+                    b7:e1:b7:2b:8d
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:0
+            X509v3 Subject Key Identifier: 
+                55:E5:0D:48:6B:96:6B:8F:89:FA:F9:5C:92:7D:04:DB:64:3E:1B:73
+            X509v3 Authority Key Identifier: 
+                9C:F4:2B:F0:49:E5:13:BF:E3:91:2D:07:5B:5C:36:D4:E9:14:DA:CA
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:21:00:96:cd:62:4e:e6:a6:f8:04:65:19:72:08:42:
+        e4:16:34:0f:f4:51:d0:e5:f7:3a:ee:81:91:9e:c0:1a:b1:76:
+        8c:02:20:5f:0d:e9:14:0f:fd:e2:77:f4:3e:21:f8:25:71:eb:
+        4f:22:bc:c7:b4:a2:c1:19:29:bf:39:c2:75:fa:00:01:85
+
+CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/O=Ibertex Lab CA/CN=Ibertex Lab CA Intermediate CA' hash=ef196a32b44b616e9a4728ebc663751a1e53b266427ce2658d9c0fc7fe303cb9
+TLS: tls_verify_cb - preverify_ok=1 err=0 (ok) ca_cert_verify=1 depth=1 buf='/O=Ibertex Lab CA/CN=Ibertex Lab CA Intermediate CA'
+OpenSSL: Peer certificate - depth 0
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            29:43:2c:46:19:56:93:28:11:f8:41:1a:f4:e9:bc:9d
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=Ibertex Lab CA, CN=Ibertex Lab CA Intermediate CA
+        Validity
+            Not Before: Dec 14 10:06:58 2026 GMT
+            Not After : Dec 15 10:07:58 2026 GMT
+        Subject: CN=radius.ibertex.lab
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:9e:49:40:50:67:3f:ba:e8:9d:d2:82:1a:92:86:
+                    1c:5a:97:00:01:01:ce:40:5b:82:0b:f5:80:de:02:
+                    61:cf:70:f0:15:a0:d4:6f:8b:fd:16:4b:15:9c:a3:
+                    ac:5d:a3:0e:e0:21:5a:85:0f:8e:eb:42:63:d8:04:
+                    e7:a2:c6:88:34
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Authority Key Identifier: 
+                55:E5:0D:48:6B:96:6B:8F:89:FA:F9:5C:92:7D:04:DB:64:3E:1B:73
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Key Identifier: 
+                99:5D:FC:D6:33:10:55:FF:14:DF:F1:F0:4E:40:D3:4B:F1:12:6D:55
+            X509v3 Subject Alternative Name: 
+                DNS:radius.ibertex.lab
+            1.3.6.1.4.1.37476.9000.64.1: 
+                07.....admin.+-l5u0sy7IbySyGkaFNwPoVqjns5RivH5T1HXhPYDpGQ
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:46:02:21:00:b9:a7:af:ac:a3:34:7e:22:c3:d8:f2:cb:b7:
+        92:be:19:7c:66:dd:70:46:aa:c9:1a:b2:27:3d:6b:0b:a4:b3:
+        c1:02:21:00:c7:72:ca:28:91:40:a2:4e:71:d3:36:44:f7:64:
+        fb:25:e7:3a:79:14:90:59:aa:7c:25:2e:72:d3:c6:36:7f:d0
+
+CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/CN=radius.ibertex.lab' hash=0c978e73e2c9a1dc13aa1d7289c4277effdbdc2a9e949c1780d0352661f65f5e
+CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:radius.ibertex.lab
+TLS: tls_verify_cb - preverify_ok=1 err=0 (ok) ca_cert_verify=1 depth=0 buf='/CN=radius.ibertex.lab'
+TLS: Match domain against radius.ibertex.lab
+TLS: Certificate dNSName - hexdump_ascii(len=18):
+     72 61 64 69 75 73 2e 69 62 65 72 74 65 78 2e 6c   radius.ibertex.l
+     61 62                                             ab              
+TLS: Match in dNSName found
+EAP: Status notification: remote certificate verification (param=success)
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 95
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server certificate
+OpenSSL: RX ver=0x303 content_type=22 (handshake/server key exchange)
+OpenSSL: Message - hexdump(len=149): 0c 00 00 91 03 00 17 41 04 b5 a2 3a 10 33 c3 75 12 86 ed 7c 1e 0f 90 22 74 66 15 12 5f 20 21 87 58 17 30 8e 6d e1 b6 f6 e6 6e d4 d4 f0 3d 69 02 23 df 65 3b 97 22 67 5b 60 bf 55 c3 00 d1 18 48 22 19 13 43 a2 83 99 b6 44 04 03 00 48 30 46 02 21 00 ee 4c a9 ae 3a 2f a6 40 cb d0 c2 5f 84 db 68 38 26 c8 7b 36 b6 3c dd 2d 51 9b a9 66 cd 48 22 15 02 21 00 d4 af 71 53 e9 c8 68 72 87 34 81 6d 3f a1 79 39 40 8a 1c 55 6b d8 8e 18 95 57 87 b8 64 b0 4a a4
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 72
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server key exchange
+OpenSSL: RX ver=0x303 content_type=22 (handshake/certificate request)
+OpenSSL: Message - hexdump(len=114): 0d 00 00 6e 03 01 02 40 00 28 04 03 05 03 06 03 08 07 08 08 08 09 08 0a 08 0b 08 04 08 05 08 06 04 01 05 01 06 01 03 03 03 01 03 02 04 02 05 02 06 02 00 3e 00 3c 30 3a 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 1f 30 1d 06 03 55 04 03 13 16 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 52 6f 6f 74 20 43 41
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 04
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server certificate request
+OpenSSL: RX ver=0x303 content_type=22 (handshake/server hello done)
+OpenSSL: Message - hexdump(len=4): 0e 00 00 00
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server done
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 04 36
+OpenSSL: TX ver=0x303 content_type=22 (handshake/certificate)
+OpenSSL: Message - hexdump(len=1078): 0b 00 04 32 00 04 2f 00 02 44 30 82 02 40 30 82 01 e5 a0 03 02 01 02 02 11 00 db 14 38 3a af ed 99 f2 a8 67 ea d7 88 d4 96 b4 30 0a 06 08 2a 86 48 ce 3d 04 03 02 30 42 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 27 30 25 06 03 55 04 03 13 1e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 49 6e 74 65 72 6d 65 64 69 61 74 65 20 43 41 30 1e 17 0d 32 36 31 32 31 34 31 30 33 34 33 34 5a 17 0d 32 36 31 32 32 38 31 30 33 35 33 34 5a 30 1e 31 1c 30 1a 06 03 55 04 03 13 13 6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e 6c 61 62 30 59 30 13 06 07 2a 86 48 ce 3d 02 01 06 08 2a 86 48 ce 3d 03 01 07 03 42 00 04 f9 b0 32 af eb e9 b5 39 06 97 79 10 42 68 2d 80 8a 2e fd f5 e4 d3 53 43 02 5a 84 f1 fb cb 12 68 bf 66 7c e7 ec 1d fa 21 24 e1 13 af 9a 34 c4 05 81 af f8 7d 15 14 50 ce 53 16 51 fd ad 81 3f 79 a3 81 df 30 81 dc 30 0e 06 03 55 1d 0f 01 01 ff 04 04 03 02 07 80 30 1d 06 03 55 1d 25 04 16 30 14 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06 01 05 05 07 03 02 30 1d 06 03 55 1d 0e 04 16 04 14 83 ae e2 36 b8 77 a4 33 3e c1 75 08 0a 07 7a 98 21 cb eb 15 30 1f 06 03 55 1d 23 04 18 30 16 80 14 55 e5 0d 48 6b 96 6b 8f 89 fa f9 5c 92 7d 04 db 64 3e 1b 73 30 1e 06 03 55 1d 11 04 17 30 15 82 13 6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e 6c 61 62 30 4b 06 0c 2b 06 01 04 01 82 a4 64 c6 28 40 01 04 3b 30 39 02 01 01 04 07 64 65 76 69 63 65 73 04 2b 46 2d 6b 61 46 38 51 64 44 4e 39 74 31 63 69 53 69 50 51 42 72 4c 42 76 6d 53 33 58 79 47 34 41 39 72 67 41 63 74 68 52 45 48 63 30 0a 06 08 2a 86 48 ce 3d 04 03 02 03 49 00 30 46 02 21 00 87 8e c0 63 5c a5 fa 0a c8 83 de 9f 4e 90 83 8d e8 8b cd 55 be 93 b5 db 45 82 80 44 db c6 fe 01 02 21 00 ed 31 8d 05 ae b0 3b 13 0d 64 fa 72 e4 27 77 0e 35 fb 48 38 8e 8e ea 60 b2 88 95 99 ef 68 96 e0 00 01 e5 30 82 01 e1 30 82 01 87 a0 03 02 01 02 02 11 00 fa 34 dc 11 43 89 f7 72 01 ca 46 2d c1 b0 bc 31 30 0a 06 08 2a 86 48 ce 3d 04 03 02 30 3a 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 1f 30 1d 06 03 55 04 03 13 16 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 52 6f 6f 74 20 43 41 30 1e 17 0d 32 36 31 32 30 32 32 30 30 36 30 34 5a 17 0d 33 36 31 31 32 39 32 30 30 36 30 34 5a 30 42 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 27 30 25 06 03 55 04 03 13 1e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 49 6e 74 65 72 6d 65 64 69 61 74 65 20 43 41 30 59 30 13 06 07 2a 86 48 ce 3d 02 01 06 08 2a 86 48 ce 3d 03 01 07 03 42 00 04 a9 52 95 d0 db 44 ed 58 9d 53 31 ab 93 74 d6 c5 88 fb 86 6d ff 57 e9 54 7d a2 08 c0 79 72 2d 69 b4 3b 87 8c cf 12 c9 3a 8c cf a1 bd 9b e7 86 5a 3c 83 d9 59 80 5e c4 cb f6 00 d1 b7 e1 b7 2b 8d a3 66 30 64 30 0e 06 03 55 1d 0f 01 01 ff 04 04 03 02 01 06 30 12 06 03 55 1d 13 01 01 ff 04 08 30 06 01 01 ff 02 01 00 30 1d 06 03 55 1d 0e 04 16 04 14 55 e5 0d 48 6b 96 6b 8f 89 fa f9 5c 92 7d 04 db 64 3e 1b 73 30 1f 06 03 55 1d 23 04 18 30 16 80 14 9c f4 2b f0 49 e5 13 bf e3 91 2d 07 5b 5c 36 d4 e9 14 da ca 30 0a 06 08 2a 86 48 ce 3d 04 03 02 03 48 00 30 45 02 21 00 96 cd 62 4e e6 a6 f8 04 65 19 72 08 42 e4 16 34 0f f4 51 d0 e5 f7 3a ee 81 91 9e c0 1a b1 76 8c 02 20 5f 0d e9 14 0f fd e2 77 f4 3e 21 f8 25 71 eb 4f 22 bc c7 b4 a2 c1 19 29 bf 39 c2 75 fa 00 01 85
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client certificate
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 46
+OpenSSL: TX ver=0x303 content_type=22 (handshake/client key exchange)
+OpenSSL: Message - hexdump(len=70): 10 00 00 42 41 04 46 b3 73 3b 00 67 81 e3 0d 40 f9 79 62 9c e5 84 18 3a 76 3a 51 9e 05 29 3c 44 45 5c 3e 88 a4 39 65 d1 58 84 17 75 d5 0b bc 56 86 a4 18 f3 1a 1a 59 10 dd 20 68 53 70 4d 25 3b b6 bc d3 5d fb b3
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client key exchange
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 4f
+OpenSSL: TX ver=0x303 content_type=22 (handshake/certificate verify)
+OpenSSL: Message - hexdump(len=79): 0f 00 00 4b 04 03 00 47 30 45 02 21 00 9a b6 9f 1b 15 44 c6 35 b5 91 9a 8e 59 8d d5 9c 10 75 c0 42 fd 7d 2e 7a 6b 17 b5 da c9 30 2e 52 02 20 0a 5e 86 eb e7 5f c0 22 9b 9e 47 6e 20 07 f4 3a fd 67 62 86 72 d8 f4 42 ec d8 62 84 48 fa c3 04
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write certificate verify
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 14 03 03 00 01
+OpenSSL: TX ver=0x303 content_type=20 (change cipher spec/)
+OpenSSL: Message - hexdump(len=1): 01
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write change cipher spec
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 28
+OpenSSL: TX ver=0x303 content_type=22 (handshake/finished)
+OpenSSL: Message - hexdump(len=16): 14 00 00 0c 43 6f 4b d0 56 04 02 63 45 38 13 09
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write finished
+SSL: (where=0x1002 ret=0xffffffff)
+SSL: SSL_connect:error in SSLv3/TLS write finished
+SSL: SSL_connect - want more data
+SSL: 1293 bytes pending from ssl_out
+SSL: Using TLS version TLSv1.2
+SSL: 1293 bytes left to be sent out (of total 1293 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0xaaaae3406da0
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=1299)
+TX EAP -> RADIUS - hexdump(len=1299): 02 69 05 13 0d 00 16 03 03 04 36 0b 00 04 32 00 04 2f 00 02 44 30 82 02 40 30 82 01 e5 a0 03 02 01 02 02 11 00 db 14 38 3a af ed 99 f2 a8 67 ea d7 88 d4 96 b4 30 0a 06 08 2a 86 48 ce 3d 04 03 02 30 42 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 27 30 25 06 03 55 04 03 13 1e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 49 6e 74 65 72 6d 65 64 69 61 74 65 20 43 41 30 1e 17 0d 32 36 31 32 31 34 31 30 33 34 33 34 5a 17 0d 32 36 31 32 32 38 31 30 33 35 33 34 5a 30 1e 31 1c 30 1a 06 03 55 04 03 13 13 6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e 6c 61 62 30 59 30 13 06 07 2a 86 48 ce 3d 02 01 06 08 2a 86 48 ce 3d 03 01 07 03 42 00 04 f9 b0 32 af eb e9 b5 39 06 97 79 10 42 68 2d 80 8a 2e fd f5 e4 d3 53 43 02 5a 84 f1 fb cb 12 68 bf 66 7c e7 ec 1d fa 21 24 e1 13 af 9a 34 c4 05 81 af f8 7d 15 14 50 ce 53 16 51 fd ad 81 3f 79 a3 81 df 30 81 dc 30 0e 06 03 55 1d 0f 01 01 ff 04 04 03 02 07 80 30 1d 06 03 55 1d 25 04 16 30 14 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06 01 05 05 07 03 02 30 1d 06 03 55 1d 0e 04 16 04 14 83 ae e2 36 b8 77 a4 33 3e c1 75 08 0a 07 7a 98 21 cb eb 15 30 1f 06 03 55 1d 23 04 18 30 16 80 14 55 e5 0d 48 6b 96 6b 8f 89 fa f9 5c 92 7d 04 db 64 3e 1b 73 30 1e 06 03 55 1d 11 04 17 30 15 82 13 6c 61 70 74 6f 70 32 2e 69 62 65 72 74 65 78 2e 6c 61 62 30 4b 06 0c 2b 06 01 04 01 82 a4 64 c6 28 40 01 04 3b 30 39 02 01 01 04 07 64 65 76 69 63 65 73 04 2b 46 2d 6b 61 46 38 51 64 44 4e 39 74 31 63 69 53 69 50 51 42 72 4c 42 76 6d 53 33 58 79 47 34 41 39 72 67 41 63 74 68 52 45 48 63 30 0a 06 08 2a 86 48 ce 3d 04 03 02 03 49 00 30 46 02 21 00 87 8e c0 63 5c a5 fa 0a c8 83 de 9f 4e 90 83 8d e8 8b cd 55 be 93 b5 db 45 82 80 44 db c6 fe 01 02 21 00 ed 31 8d 05 ae b0 3b 13 0d 64 fa 72 e4 27 77 0e 35 fb 48 38 8e 8e ea 60 b2 88 95 99 ef 68 96 e0 00 01 e5 30 82 01 e1 30 82 01 87 a0 03 02 01 02 02 11 00 fa 34 dc 11 43 89 f7 72 01 ca 46 2d c1 b0 bc 31 30 0a 06 08 2a 86 48 ce 3d 04 03 02 30 3a 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 1f 30 1d 06 03 55 04 03 13 16 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 52 6f 6f 74 20 43 41 30 1e 17 0d 32 36 31 32 30 32 32 30 30 36 30 34 5a 17 0d 33 36 31 31 32 39 32 30 30 36 30 34 5a 30 42 31 17 30 15 06 03 55 04 0a 13 0e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 31 27 30 25 06 03 55 04 03 13 1e 49 62 65 72 74 65 78 20 4c 61 62 20 43 41 20 49 6e 74 65 72 6d 65 64 69 61 74 65 20 43 41 30 59 30 13 06 07 2a 86 48 ce 3d 02 01 06 08 2a 86 48 ce 3d 03 01 07 03 42 00 04 a9 52 95 d0 db 44 ed 58 9d 53 31 ab 93 74 d6 c5 88 fb 86 6d ff 57 e9 54 7d a2 08 c0 79 72 2d 69 b4 3b 87 8c cf 12 c9 3a 8c cf a1 bd 9b e7 86 5a 3c 83 d9 59 80 5e c4 cb f6 00 d1 b7 e1 b7 2b 8d a3 66 30 64 30 0e 06 03 55 1d 0f 01 01 ff 04 04 03 02 01 06 30 12 06 03 55 1d 13 01 01 ff 04 08 30 06 01 01 ff 02 01 00 30 1d 06 03 55 1d 0e 04 16 04 14 55 e5 0d 48 6b 96 6b 8f 89 fa f9 5c 92 7d 04 db 64 3e 1b 73 30 1f 06 03 55 1d 23 04 18 30 16 80 14 9c f4 2b f0 49 e5 13 bf e3 91 2d 07 5b 5c 36 d4 e9 14 da ca 30 0a 06 08 2a 86 48 ce 3d 04 03 02 03 48 00 30 45 02 21 00 96 cd 62 4e e6 a6 f8 04 65 19 72 08 42 e4 16 34 0f f4 51 d0 e5 f7 3a ee 81 91 9e c0 1a b1 76 8c 02 20 5f 0d e9 14 0f fd e2 77 f4 3e 21 f8 25 71 eb 4f 22 bc c7 b4 a2 c1 19 29 bf 39 c2 75 fa 00 01 85 16 03 03 00 46 10 00 00 42 41 04 46 b3 73 3b 00 67 81 e3 0d 40 f9 79 62 9c e5 84 18 3a 76 3a 51 9e 05 29 3c 44 45 5c 3e 88 a4 39 65 d1 58 84 17 75 d5 0b bc 56 86 a4 18 f3 1a 1a 59 10 dd 20 68 53 70 4d 25 3b b6 bc d3 5d fb b3 16 03 03 00 4f 0f 00 00 4b 04 03 00 47 30 45 02 21 00 9a b6 9f 1b 15 44 c6 35 b5 91 9a 8e 59 8d d5 9c 10 75 c0 42 fd 7d 2e 7a 6b 17 b5 da c9 30 2e 52 02 20 0a 5e 86 eb e7 5f c0 22 9b 9e 47 6e 20 07 f4 3a fd 67 62 86 72 d8 f4 42 ec d8 62 84 48 fa c3 04 14 03 03 00 01 01 16 03 03 00 28 04 92 93 a1 06 c8 9f 20 19 e2 53 de 47 e8 a1 a7 31 7c c2 2f ce 4a 41 ea 0e 44 49 88 02 de 4a dc 3b c5 b4 d5 ed 95 1b ff
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=3 length=1455
+   Attribute 1 (User-Name) length=21
+      Value: 'laptop2.ibertex.lab'
+   Attribute 4 (NAS-IP-Address) length=6
+      Value: 127.0.0.1
+   Attribute 31 (Calling-Station-Id) length=19
+      Value: '02-00-00-00-00-01'
+   Attribute 12 (Framed-MTU) length=6
+      Value: 1400
+   Attribute 61 (NAS-Port-Type) length=6
+      Value: 19
+   Attribute 6 (Service-Type) length=6
+      Value: 2
+   Attribute 77 (Connect-Info) length=24
+      Value: 'CONNECT 11Mbps 802.11b'
+   Attribute 79 (EAP-Message) length=255
+      Value: 026905130d0016030304360b00043200042f00024430820240308201e5a003020102021100db14383aafed99f2a867ead788d496b4300a06082a8648ce3d040302304231173015060355040a130e49626572746578204c6162204341312730250603550403131e49626572746578204c616220434120496e7465726d656469617465204341301e170d3236313231343130333433345a170d3236313232383130333533345a301e311c301a060355040313136c6170746f70322e696265727465782e6c61623059301306072a8648ce3d020106082a8648ce3d03010703420004f9b032afebe9b5390697791042682d808a2efdf5e4d35343025a84f1fb
+   Attribute 79 (EAP-Message) length=255
+      Value: cb1268bf667ce7ec1dfa2124e113af9a34c40581aff87d151450ce531651fdad813f79a381df3081dc300e0603551d0f0101ff040403020780301d0603551d250416301406082b0601050507030106082b06010505070302301d0603551d0e0416041483aee236b877a4333ec175080a077a9821cbeb15301f0603551d2304183016801455e50d486b966b8f89faf95c927d04db643e1b73301e0603551d110417301582136c6170746f70322e696265727465782e6c6162304b060c2b0601040182a464c6284001043b3039020101040764657669636573042b462d6b6146385164444e39743163695369505142724c42766d53335879473441397267
+   Attribute 79 (EAP-Message) length=255
+      Value: 4163746852454863300a06082a8648ce3d0403020349003046022100878ec0635ca5fa0ac883de9f4e90838de88bcd55be93b5db45828044dbc6fe01022100ed318d05aeb03b130d64fa72e427770e35fb48388e8eea60b2889599ef6896e00001e5308201e130820187a003020102021100fa34dc114389f77201ca462dc1b0bc31300a06082a8648ce3d040302303a31173015060355040a130e49626572746578204c6162204341311f301d0603550403131649626572746578204c616220434120526f6f74204341301e170d3236313230323230303630345a170d3336313132393230303630345a304231173015060355040a130e496265727465
+   Attribute 79 (EAP-Message) length=255
+      Value: 78204c6162204341312730250603550403131e49626572746578204c616220434120496e7465726d6564696174652043413059301306072a8648ce3d020106082a8648ce3d03010703420004a95295d0db44ed589d5331ab9374d6c588fb866dff57e9547da208c079722d69b43b878ccf12c93a8ccfa1bd9be7865a3c83d959805ec4cbf600d1b7e1b72b8da3663064300e0603551d0f0101ff04040302010630120603551d130101ff040830060101ff020100301d0603551d0e0416041455e50d486b966b8f89faf95c927d04db643e1b73301f0603551d230418301680149cf42bf049e513bfe3912d075b5c36d4e914daca300a06082a8648ce3d
+   Attribute 79 (EAP-Message) length=255
+      Value: 040302034800304502210096cd624ee6a6f8046519720842e416340ff451d0e5f73aee81919ec01ab1768c02205f0de9140ffde277f43e21f82571eb4f22bcc7b4a2c11929bf39c275fa000185160303004610000042410446b3733b006781e30d40f979629ce584183a763a519e05293c44455c3e88a43965d158841775d50bbc5686a418f31a1a5910dd206853704d253bb6bcd35dfbb3160303004f0f00004b0403004730450221009ab69f1b1544c635b5919a8e598dd59c1075c042fd7d2e7a6b17b5dac9302e5202200a5e86ebe75fc0229b9e476e2007f43afd67628672d8f442ecd8628448fac3041403030001011603030028049293a106c8
+   Attribute 79 (EAP-Message) length=36
+      Value: 9f2019e253de47e8a1a7317cc22fce4a41ea0e44498802de4adc3bc5b4d5ed951bff
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa1f432213ac93d3d3cbb387e
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 04fb97b00f23343054dc378a6b0ca7c7
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 119 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=3 length=119
+   Attribute 80 (Message-Authenticator) length=18
+      Value: ed205c1db18837f648648fe686a986f1
+   Attribute 79 (EAP-Message) length=63
+      Value: 016a003d0d800000003314030300010116030300289ca8bfd747a6089f0953416f3586db6953db7a088f2e0c3ccf95a6193d96b2a0080f57bf7119b156
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa0f732213ac93d3d3cbb387e
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=106 len=61) from RADIUS server: EAP-Request-TLS (13)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=106 method=13 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=61) - Flags 0x80
+SSL: TLS Message Length: 51
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 14 03 03 00 01
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write finished
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+OpenSSL: Message - hexdump(len=5): 16 03 03 00 28
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read change cipher spec
+OpenSSL: RX ver=0x303 content_type=22 (handshake/finished)
+OpenSSL: Message - hexdump(len=16): 14 00 00 0c 18 15 3b 86 e9 cd 62 5f a4 ee 3e 3a
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read finished
+SSL: (where=0x20 ret=0x1)
+SSL: (where=0x1002 ret=0x1)
+SSL: 0 bytes pending from ssl_out
+OpenSSL: Handshake finished - resumed=0
+SSL: No Application Data included
+SSL: Using TLS version TLSv1.2
+SSL: No data to be sent out
+EAP-TLS: Done
+EAP-TLS: Derived key - hexdump(len=64): 7b d5 32 86 79 1e 96 94 c2 27 3e d3 f7 32 89 cc 65 ee 09 44 ef 67 55 32 b1 33 8c 0c 72 43 07 d9 6b bf 44 1f 23 b5 ff 14 59 6c c2 b3 81 06 ee e2 a2 d4 1d f7 24 97 93 48 53 b8 4c b3 4d e4 e3 3a
+EAP-TLS: Derived EMSK - hexdump(len=64): 2c 8c d4 94 b3 ba 97 4d 48 98 a5 90 fc a1 0b fe e5 b6 f7 7f 4c de 3b 6a ad 6f 68 67 2b 8e 26 0d 36 dc cb 9a b2 f9 fd 54 c9 6d a1 fe a0 79 a1 4e 9b 51 b2 d1 d2 f9 01 14 3f ae 95 64 dc 2a 08 51
+EAP-TLS: Derived Session-Id - hexdump(len=65): 0d 7f fb 88 f6 20 2f fb 89 ca 94 4a 90 d8 85 4e c9 75 2b d1 eb 1b d0 46 ec dc 7b a1 18 06 3c 90 22 e5 c6 31 58 35 de 0d 3f d0 d6 87 46 5b 9a 4a 2d 63 aa 9f ea 47 98 f4 5c dc 60 c0 e4 a3 2e a0 f2
+SSL: Building ACK (type=13 id=106 ver=0)
+EAP: method process -> ignore=FALSE methodState=DONE decision=UNCOND_SUCC eapRespData=0xaaaae3408b80
+EAP: Session-Id - hexdump(len=65): 0d 7f fb 88 f6 20 2f fb 89 ca 94 4a 90 d8 85 4e c9 75 2b d1 eb 1b d0 46 ec dc 7b a1 18 06 3c 90 22 e5 c6 31 58 35 de 0d 3f d0 d6 87 46 5b 9a 4a 2d 63 aa 9f ea 47 98 f4 5c dc 60 c0 e4 a3 2e a0 f2
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=6)
+TX EAP -> RADIUS - hexdump(len=6): 02 6a 00 06 0d 00
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=4 length=152
+   Attribute 1 (User-Name) length=21
+      Value: 'laptop2.ibertex.lab'
+   Attribute 4 (NAS-IP-Address) length=6
+      Value: 127.0.0.1
+   Attribute 31 (Calling-Station-Id) length=19
+      Value: '02-00-00-00-00-01'
+   Attribute 12 (Framed-MTU) length=6
+      Value: 1400
+   Attribute 61 (NAS-Port-Type) length=6
+      Value: 19
+   Attribute 6 (Service-Type) length=6
+      Value: 2
+   Attribute 77 (Connect-Info) length=24
+      Value: 'CONNECT 11Mbps 802.11b'
+   Attribute 79 (EAP-Message) length=8
+      Value: 026a00060d00
+   Attribute 24 (State) length=18
+      Value: a39d3f3fa0f732213ac93d3d3cbb387e
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 191d8cc5666b0d59b6773a9416ef25d1
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 203 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=2 (Access-Accept) identifier=4 length=203
+   Attribute 80 (Message-Authenticator) length=18
+      Value: 062504674742d87e479bb9b3ce86ef65
+   Attribute 26 (Vendor-Specific) length=58
+      Value: 000001371134c45e7059c5780b56d5735726caad5928666c81dde54f86f0784677b27877c31bc50af77d8206c12debd761c1b194eca140f4
+   Attribute 26 (Vendor-Specific) length=58
+      Value: 000001371034c85874ba8226d4b84dde0c2af1fb76ee65b93c1da644d31284bbbdf8b5cab49795b7a668f4c72b22044e50443f6c52fc6b69
+   Attribute 79 (EAP-Message) length=6
+      Value: 036a0004
+   Attribute 1 (User-Name) length=21
+      Value: 'laptop2.ibertex.lab'
+   Attribute 12 (Framed-MTU) length=6
+      Value: 1004
+   Attribute 64 (Tunnel-Type) length=6
+      Value: 0000000d
+   Attribute 65 (Tunnel-Medium-Type) length=6
+      Value: 00000006
+   Attribute 81 (Tunnel-Private-Group-Id) length=4
+      Value: 3330
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+MS-MPPE-Send-Key (sign) - hexdump(len=32): 6b bf 44 1f 23 b5 ff 14 59 6c c2 b3 81 06 ee e2 a2 d4 1d f7 24 97 93 48 53 b8 4c b3 4d e4 e3 3a
+MS-MPPE-Recv-Key (crypt) - hexdump(len=32): 7b d5 32 86 79 1e 96 94 c2 27 3e d3 f7 32 89 cc 65 ee 09 44 ef 67 55 32 b1 33 8c 0c 72 43 07 d9
+decapsulated EAP packet (code=3 id=106 len=4) from RADIUS server: EAP Success
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Success
+EAP: Status notification: completion (param=success)
+EAP: EAP entering state SUCCESS
+CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+EAPOL: IEEE 802.1X for plaintext connection; no EAPOL-Key frames required
+WPA: EAPOL processing complete
+Cancelling authentication timeout
+State: DISCONNECTED -> COMPLETED
+EAPOL: SUPP_PAE entering state AUTHENTICATED
+EAPOL: SUPP_BE entering state RECEIVE
+EAPOL: SUPP_BE entering state SUCCESS
+EAPOL: SUPP_BE entering state IDLE
+eapol_sm_cb: result=1
+EAPOL: Successfully fetched key (len=32)
+PMK from EAPOL - hexdump(len=32): 7b d5 32 86 79 1e 96 94 c2 27 3e d3 f7 32 89 cc 65 ee 09 44 ef 67 55 32 b1 33 8c 0c 72 43 07 d9
+No EAP-Key-Name received from server
+WPA: Clear old PMK and PTK
+EAP: deinitialize previously used EAP method (13, TLS) at EAP deinit
+ENGINE: engine deinit
+MPPE keys OK: 1  mismatch: 0
+SUCCESS

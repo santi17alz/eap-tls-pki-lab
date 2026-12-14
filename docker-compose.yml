@@ -45,6 +45,8 @@ services:
  client:
   build: ./client
   container_name: client
+  command: ["/bin/bash", "/lab/entrypoint.sh"]
+  restart: unless-stopped
   environment:
    STEPPATH: /pki/step
   volumes:

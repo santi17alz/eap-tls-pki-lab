@@ -3,6 +3,6 @@ ca/password.txt
 *.key
 *.pem
 .env
-
+ca/ca.json
 # --- OS clutter ---
 .DS_Store

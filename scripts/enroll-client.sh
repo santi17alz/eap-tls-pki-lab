@@ -13,7 +13,7 @@ FP=$(docker compose exec -T ca step certificate fingerprint /home/step/certs/roo
 docker compose exec -T client step ca bootstrap --ca-url https://ca:9000 --fingerprint "$FP" --force
 
 # 3. Admin creates a one-time token for this ONE device name
-TOKEN=$(docker compose exec -T ca step ca token "$NAME" --password-file /run/secrets/ca_password)
+TOKEN=$(docker compose exec -T ca step ca token "$NAME" --provisioner devices --password-file /run/secrets/ca_password)
 
 # 4. The client generates its own key and redeems the token
 docker compose exec -T client step ca certificate "$NAME" "/pki/$DEVICE.crt" "/pki/$DEVICE.key" --token "$TOKEN" --force

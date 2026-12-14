@@ -1,0 +1,8 @@
+# --- Secrets: never commit ---
+ca/password.txt
+*.key
+*.pem
+.env
+
+# --- OS clutter ---
+.DS_Store

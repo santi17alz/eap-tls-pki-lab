@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------
+# EAP module: replaces the default /etc/freeradius/3.0/mods-available/eap
+# Only the methods this lab uses: EAP-TLS (Phase 2) and EAP-TTLS (Phase 1 baseline).
+# ---------------------------------------------------------------
+eap {
+	# First method the server offers. Phase 1 used md5 (which every client NAK'd).
+	default_eap_type = tls
+
+	timer_expire = 60
+	ignore_unknown_eap_types = no
+	cisco_accounting_username_bug = no
+	max_sessions = ${max_requests}
+
+	# Settings shared by every TLS-based method (TLS, TTLS)
+	tls-config tls-common {
+		# Our server identity, issued by our CA (enroll-radius.sh)
+		private_key_file = /pki/radius.key
+		certificate_file = /pki/radius.crt      # leaf + intermediate bundle
+
+		# Who we trust to sign CLIENT certificates: our root
+		ca_file = /pki/ca.crt
+
+		# The identity client TYPED must equal the name in its CERTIFICATE
+		# stops a deive with a valid cert from claiming to be another device
+		check_cert_cn = %{User-name}
+
+		# Kept at 1.2 for now so the Wireshark comparison with Phase 1 is fair
+		tls_min_version = "1.2"
+		tls_max_version = "1.2"
+
+		cipher_list = "DEFAULT"
+		cipher_server_preference = yes
+
+		cache {
+			enable = no
+		}
+
+		verify {
+		}
+
+		ocsp {
+			enable = no
+		}
+	}
+
+	# EAP-TLS: both sides present certificates. No password anywhere.
+	tls {
+		tls = tls-common
+	}
+
+	# EAP-TTLS: kept so the Phase 1 tests still work (password inside a TLS tunnel)
+	ttls {
+		tls = tls-common
+		default_eap_type = md5
+		copy_request_to_tunnel = no
+		use_tunneled_reply = no
+		virtual_server = "inner-tunnel"
+	}
+}

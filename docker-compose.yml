@@ -1,0 +1,62 @@
+# T1 - Network authentication with certificates (EAP-TLS)
+# Start everything:   docker compose up -d --build
+# Stop everything:    docker compose down
+
+name: t1-eaptls
+services:
+ radius:
+  build: ./radius
+  container_name: radius
+  environment:
+   STEPPATH: /pki/step
+  volumes:
+   - ./radius/clients.conf:/etc/freeradius/3.0/clients.conf:ro
+   - ./radius/authorize:/etc/freeradius/3.0/mods-config/files/authorize:ro
+   - ./captures:/captures
+   - radius-pki:/pki
+   - ./radius/eap:/etc/freeradius/3.0/mods-available/eap:ro
+   - ./radius/default:/etc/freeradius/3.0/sites-available/default:ro
+   - ./radius/cert_vlans:/etc/freeradius/3.0/mods-enabled/cert_vlans:ro
+   - ./radius/device-vlans:/etc/freeradius/3.0/device-vlans:ro
+  networks:
+   labnet:
+    ipv4_address: 10.10.0.2
+
+ ca:
+  image: smallstep/step-ca:0.30.2
+  container_name: ca
+  environment:
+   DOCKER_STEPCA_INIT_NAME: "Ibertex Lab CA"
+   DOCKER_STEPCA_INIT_DNS_NAMES: "ca,10.10.0.3,localhost"
+   DOCKER_STEPCA_INIT_PROVISIONER_NAME: "admin"
+   DOCKER_STEPCA_INIT_PASSWORD_FILE: /run/secrets/ca_password
+  volumes:
+   - ca-data:/home/step
+   - ./ca/password.txt:/run/secrets/ca_password:ro
+  networks:
+   labnet: 
+    ipv4_address: 10.10.0.3
+
+ client:
+  build: ./client
+  container_name: client
+  environment:
+   STEPPATH: /pki/step
+  volumes:
+   - ./client:/lab
+   - client-pki:/pki
+  networks:
+   labnet:
+    ipv4_address: 10.10.0.10
+  depends_on:
+   - radius
+
+networks:
+ labnet:
+  ipam:
+   config:
+    - subnet: 10.10.0.0/24
+volumes:
+ ca-data:
+ radius-pki:
+ client-pki:

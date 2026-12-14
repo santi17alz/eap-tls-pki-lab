@@ -1,0 +1,4 @@
+files cert_vlans {
+	key = "%{TLS-Client-Cert-Common-Name}"
+	postauth_usersfile = ${confdir}/device-vlans
+}

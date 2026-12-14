@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------
+# Outer virtual server: replaces /etc/freeradius/3.0/sites-available/default
+# Trimmed to what this lab uses: PAP (radtest), EAP-TTLS and EAP-TLS.
+# ---------------------------------------------------------------
+server default {
+
+listen {
+	type = auth
+	ipaddr = *
+	port = 0
+}
+
+# 1. AUTHORIZE: who is this, and how do we check them?
+authorize {
+	filter_username
+	preprocess
+	eap {
+		ok = return
+	}
+	files
+	pap
+}
+
+# 2. AUTHENTICATE: do the check
+authenticate {
+	Auth-Type PAP {
+		pap
+	}
+	eap
+}
+
+# 3. POST-AUTH: decide what an authenticated client gets
+post-auth {
+	# TTLS: copy the VLAN decided inside the tunnel (inner-tunnel) to this reply
+	update {
+		&reply: += &session-state:
+	}
+
+	# EAP-TLS: the VLAN comes from the VERIFIED certificate name, never from
+	# the identity the client typed. No entry in device-vlans = no access.
+	if (&TLS-Client-Cert-Common-Name) {
+		cert_vlans
+		if (!&reply:Tunnel-Private-Group-Id) {
+			update reply {
+				&Reply-Message := "Certificate %{TLS-Client-Cert-Common-Name} is valid but not authorized"
+			}
+			reject
+		}
+	}
+
+	remove_reply_message_if_eap
+
+	Post-Auth-Type REJECT {
+		attr_filter.access_reject
+		eap
+		remove_reply_message_if_eap
+	}
+
+	Post-Auth-Type Challenge {
+	}
+}
+}

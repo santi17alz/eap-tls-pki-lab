@@ -1,0 +1,17 @@
+# ---------------------------------------------------------------
+# VLAN by VERIFIED certificate name (TLS-Client-Cert-Common-Name).
+# Looked up in post-auth, after the certificate chain has been checked.
+# A device with a valid certificate but NO entry here is rejected.
+# ---------------------------------------------------------------
+
+# laptop1 -> VLAN 20 (VoIP)
+laptop1.ibertex.lab
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "20"
+
+# laptop2 -> VLAN 30 (Data)
+laptop2.ibertex.lab
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "30"

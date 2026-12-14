@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------
+# Users file (mods-config/files/authorize, a.k.a. /etc/freeradius/3.0/users)
+# Same users as P6 practice. Format:
+#   <username>  <check items: what must be true>
+#               <reply items: what we send back if accepted>
+# ---------------------------------------------------------------
+
+# user1 -> VLAN 20 (VoIP)
+user1	Cleartext-Password := "expertoseg1"
+	Tunnel-type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "20"
+
+# user2 -> VLAN 30 (Data)
+user2	Cleartext-Password := "expertoseg2"
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "30"
